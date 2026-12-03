@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="mconnect" translate="label" sortOrder="900">
+            <label>M-Connect Media</label>
+        </tab>
+        <section id="mconnect_group_minimum_order" translate="label" type="text" sortOrder="250" showInDefault="1" showInWebsite="1" showInStore="0">
+            <class>separator-top</class>
+            <label>Group Minimum Order</label>
+            <tab>mconnect</tab>
+            <resource>Mconnect_GroupMinimumOrder::config</resource>
+            <group id="general" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Minimum Order Amount per Customer Group</label>
+                <comment><![CDATA[Uses the same totals as Stores &gt; Configuration &gt; Sales &gt; Sales &gt; Minimum Order Amount: subtotal after discount when Include Discount Amount is Yes, plus tax when Include Tax to Amount is Yes, in the base currency. Groups without a rule keep the core setting.]]></comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When set to No, Magento uses only its own minimum order setting.</comment>
+                </field>
+                <field id="apply_admin" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Apply to Admin-Created Orders</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Core does not check its own minimum on orders created in the admin. With Yes, the module still blocks an admin order that is below the customer's group rule. Set to No to let staff place orders below the group minimum.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="rules" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Group Rules</label>
+                    <frontend_model>Mconnect\GroupMinimumOrder\Block\Adminhtml\Form\Field\GroupRules</frontend_model>
+                    <backend_model>Mconnect\GroupMinimumOrder\Model\Config\Backend\GroupRules</backend_model>
+                    <comment><![CDATA[One row per customer group. The amount replaces the core minimum for that group. 0 means no minimum for that group, even when the core minimum is on. Message is optional, use %1 for the amount. Empty Message uses the core Description Message, then "Minimum order amount is %1". If your core Description Message names an amount, fill in Message on every row.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\GroupMinimumOrder\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/group_minimum_order.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\GroupMinimumOrder\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">group_minimum_order</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\GroupMinimumOrder\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="mconnect_group_minimum_order" type="Mconnect\GroupMinimumOrder\Plugin\QuoteMinimumAmountPlugin"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Validator\MinimumOrderAmount\ValidationMessage">
+        <plugin name="mconnect_group_minimum_order" type="Mconnect\GroupMinimumOrder\Plugin\ValidationMessagePlugin"/>
+    </type>
+    <type name="Mconnect\GroupMinimumOrder\Plugin\QuoteMinimumAmountPlugin">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GroupMinimumOrder\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GroupMinimumOrder\Plugin\ValidationMessagePlugin">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GroupMinimumOrder\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GroupMinimumOrder\Model\Config">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GroupMinimumOrder\Logger</argument>
+        </arguments>
+    </type>
+</config>

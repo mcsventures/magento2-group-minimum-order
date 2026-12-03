@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Sales\Model\AdminOrder\Create">
+        <plugin name="mconnect_group_minimum_order" type="Mconnect\GroupMinimumOrder\Plugin\AdminOrderCreatePlugin"/>
+    </type>
+    <type name="Mconnect\GroupMinimumOrder\Plugin\AdminOrderCreatePlugin">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GroupMinimumOrder\Logger</argument>
+        </arguments>
+    </type>
+</config>
