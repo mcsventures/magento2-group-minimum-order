@@ -20,19 +20,25 @@ Magento has one minimum order amount setting (Stores > Configuration > Sales > S
 - If anything goes wrong inside the module, it writes the error to `var/log/group_minimum_order.log` and returns the core result, so checkout keeps working.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Group Minimum Order for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
 ![Group Minimum Order for Magento 2: Group Rules table: Wholesale must spend $500 with its own message, Retailer $250](docs/group-rules-settings.png)
-*Group Rules table: Wholesale must spend $500 with its own message, Retailer $250*
+*Group Rules table: Wholesale must spend $500 with its own message, Retailer $250* Each customer group can have its own minimum order amount and its own message. Groups without a row keep the core Minimum Order Amount setting.
 
 ![Group Minimum Order for Magento 2: Adding a $100 rule for shoppers who are not logged in, with a custom message](docs/add-guest-rule.png)
-*Adding a $100 rule for shoppers who are not logged in, with a custom message*
+*Adding a $100 rule for shoppers who are not logged in, with a custom message* Add Rule creates a row for any group, here shoppers who are not logged in. Use %1 in the message to show the amount.
 
 ![Group Minimum Order for Magento 2: Cart below the group minimum: the notice shows the group message and Proceed to Checkout is disabled](docs/cart-below-minimum.png)
-*Cart below the group minimum: the notice shows the group message and Proceed to Checkout is disabled*
+*Cart below the group minimum: the notice shows the group message and Proceed to Checkout is disabled* A shopper below their group's minimum sees the group's message on the cart page, and Proceed to Checkout is greyed out.
 
 ![Group Minimum Order for Magento 2: Same shopper after raising the quantity: no notice, checkout is open](docs/cart-minimum-reached.png)
-*Same shopper after raising the quantity: no notice, checkout is open*
+*Same shopper after raising the quantity: no notice, checkout is open* Once the cart reaches the minimum for the shopper's group, the notice goes away and the checkout button works again.
 
 ![Group Minimum Order for Magento 2, step by step](docs/flow.gif)
 
