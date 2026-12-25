@@ -48,7 +48,7 @@ Click the image to watch the video guide (MP4).
 
 - No minimums per product, per category or per item quantity, and no maximum order amount.
 - Amounts are per website (or default), not per store view. Messages are per website too; translate them with a translation CSV if you run several languages.
-- Multi-address checkout keeps its own gate in core: `Multishipping::validateMinimumAmount()` only asks the quote when the core minimum is enabled and "Validate Each Address Separately in Multi-address Checkout" is Yes. In other setups multi-address checkout ignores the group rules. When the quote is checked as a multi-address quote, the group amount is compared with the total of all addresses.
+- In multi-address checkout the group amount is compared with the total of all addresses, not with each address. A customer below the group minimum doesn't get the multiple addresses link and is sent back to the cart, also when the core minimum is off.
 - If your core Description Message names an amount ("Orders must be at least $50"), that text also shows to groups with their own rule when the row Message is empty. Fill in Message on each row in that case.
 - It does not change prices, totals or quote data, and it sends nothing to any outside server.
 
